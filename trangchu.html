@@ -1,0 +1,419 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THU HUYỀN JEWELRY | Tuyệt Tác Kim Hoàn Cao Cấp</title>
+    <!-- Nhúng Font chữ hoàng gia từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BIẾN CẤU HÌNH --- */
+        :root {
+            --bg-dark: #0f0204;       /* Màu đỏ đen huyền bí */
+            --bg-accent: #1a0508;     /* Đỏ bordeaux đậm */
+            --gold-primary: #e5c158;  /* Vàng gold hoàng gia */
+            --gold-light: #f3e0a3;    /* Vàng gold sáng ánh kim */
+            --text-light: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- THANH ĐIỀU HƯỚNG SANG TRỌNG --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(15, 2, 4, 0.95), rgba(15, 2, 4, 0.7));
+            border-bottom: 1px solid rgba(229, 193, 88, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .brand-logo a {
+            color: var(--gold-primary);
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(229, 193, 88, 0.2);
+            transition: color 0.3s;
+        }
+
+        .brand-logo span {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 6px;
+            color: #ffffff;
+            margin-top: 5px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 300;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 25px;
+        }
+
+        nav ul li a {
+            color: #d1cbd4;
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold-light);
+            text-shadow: 0 0 8px rgba(243, 224, 163, 0.5);
+        }
+
+        /* --- PHẦN HERO BANNER --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            /* Ảnh nền trang sức kim cương quý phái */
+            background: linear-gradient(rgba(15, 2, 4, 0.6), rgba(15, 2, 4, 0.85)), 
+                        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.8rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            line-height: 1.3;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: #cccccc;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Nút bấm viền vàng mạ vàng */
+        .btn-gold {
+            display: inline-block;
+            padding: 16px 45px;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: 500;
+            transition: all 0.5s ease;
+            background: transparent;
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+            color: #0f0204;
+            box-shadow: 0 0 25px rgba(229, 193, 88, 0.4);
+            cursor: pointer;
+            border-color: var(--gold-light);
+        }
+
+        /* --- BỘ SƯU TẬP KIỆT TÁC (COLLECTIONS) --- */
+        .collections {
+            padding: 120px 10%;
+            background-color: var(--bg-accent);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.3rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: var(--gold-primary);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold-primary);
+            margin: 20px auto 0 auto;
+        }
+
+        .grid-jewelry {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .jewelry-card {
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(229, 193, 88, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .jewelry-card:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .jewelry-img {
+            height: 420px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .jewelry-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .jewelry-card:hover .jewelry-img img {
+            transform: scale(1.06);
+        }
+
+        /* Hiệu ứng lớp phủ khi quẹt chuột vào */
+        .jewelry-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 2, 4, 0.4);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .jewelry-card:hover .jewelry-overlay {
+            opacity: 1;
+        }
+
+        .jewelry-info {
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(to top, #0f0204, #1a0508);
+        }
+
+        .jewelry-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .jewelry-info p {
+            font-size: 0.85rem;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- CHÂN TRANG THƯƠNG HIỆU (FOOTER) --- */
+        footer {
+            padding: 80px 10% 40px 10%;
+            background-color: var(--bg-dark);
+            border-top: 1px solid rgba(229, 193, 88, 0.1);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            color: var(--gold-primary);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .footer-info {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-size: 0.9rem;
+            color: #999;
+            line-height: 1.8;
+            letter-spacing: 1px;
+        }
+
+        .footer-info strong {
+            color: var(--gold-light);
+        }
+
+        .footer-line {
+            width: 100%;
+            height: 1px;
+            background: rgba(229, 193, 88, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: #555;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- ĐÁP ỨNG GIAO DIỆN DI ĐỘNG --- */
+        @media (max-width: 768px) {
+            header { padding: 15px 0; }
+            .brand-logo { font-size: 1.4rem; }
+            nav ul { display: none; } /* Ẩn thanh điều hướng trên mobile để giữ độ thoáng */
+            .hero-content h1 { font-size: 2.3rem; letter-spacing: 3px; }
+            .hero-content p { font-size: 0.9rem; }
+            .collections { padding: 80px 5%; }
+            .jewelry-img { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- THANH ĐIỀU HƯỚNG TỐI GIẢN CHUYÊN NGHIỆP -->
+    <header>
+        <div class="brand-logo">
+            <a href="#">Thu Huyền</a>
+            <span>Jewelry</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Trang Chủ</a></li>
+                <li><a href="#">Trang Sức Cưới</a></li>
+                <li><a href="#">Kim Cương</a></li>
+                <li><a href="#">Vàng Ý 18K</a></li>
+                <li><a href="#">Về Chúng Tôi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- BANNER ĐẦU TRANG HOÀNG GIA -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tôn Vinh <span>Giá Trị Vĩnh Cửu</span></h1>
+            <p>Nơi kiến tạo những tuyệt tác trang sức đỉnh cao, gìn giữ trọn vẹn nét sang quý vượt thời gian.</p>
+            <a href="#tuyet-tac" class="btn-gold">Chiêm Ngưỡng Bộ Sưu Tập</a>
+        </div>
+    </section>
+
+    <!-- BỘ SƯU TẬP TRANG SỨC NỔI BẬT -->
+    <section class="collections" id="tuyet-tac">
+        <div class="section-title">
+            <h2>Kiệt Tác Kim Hoàn</h2>
+        </div>
+
+        <div class="grid-jewelry">
+            <!-- Sản phẩm 1 -->
+            <div class="jewelry-card">
+                <div class="jewelry-img">
+                    <div class="jewelry-overlay"></div>
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Nhẫn Kim Cương Thu Huyền">
+                </div>
+                <div class="jewelry-info">
+                    <h3>Nhẫn Kim Cương Royal</h3>
+                    <p>Bộ Sưu Tập Giới Hạn</p>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 2 -->
+            <div class="jewelry-card">
+                <div class="jewelry-img">
+                    <div class="jewelry-overlay"></div>
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Dây Chuyền Vàng Ý Thu Huyền">
+                </div>
+                <div class="jewelry-info">
+                    <h3>Dây Chuyền Aura Gold</h3>
+                    <p>Vàng Ý Cao Cấp 18K</p>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 3 -->
+            <div class="jewelry-card">
+                <div class="jewelry-img">
+                    <div class="jewelry-overlay"></div>
+                    <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" alt="Vòng Tay Tinh Tế Thu Huyền">
+                </div>
+                <div class="jewelry-info">
+                    <h3>Vòng Tay Eternal Spark</h3>
+                    <p>Thiết Kế Độc Quyền</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHÂN TRANG THƯƠNG HIỆU -->
+    <footer>
+        <div class="footer-logo">THU HUYỀN JEWELRY</div>
+        <div class="footer-info">
+            <p><strong>Địa chỉ:</strong> Trung Tâm Kim Hoàn Thu Huyền, Việt Nam</p>
+            <p><strong>Hotline tư vấn thượng khách:</strong> 1800 XXXX (Miễn phí)</p>
+            <p>Chuyên cung cấp Kim Cương GIA, Vàng 24K, Vàng Ý và Trang sức thiết kế độc quyền.</p>
+        </div>
+        <div class="footer-line"></div>
+        <p class="copyright">© 2026 THU HUYỀN JEWELRY. Tuyệt tác từ tâm - Nâng tầm đẳng cấp.</p>
+    </footer>
+
+</body>
+</html>
+</body>
+</html>

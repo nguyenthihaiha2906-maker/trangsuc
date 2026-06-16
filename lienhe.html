@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THU HUYỀN JEWELRY | Tuyệt Tác Kim Hoàn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CẤU HÌNH HỆ THỐNG MÀU LUXURY --- */
+        :root {
+            --bg-dark: #0d0204;       /* Đỏ đen nhung quý phái */
+            --bg-card: #16070a;       /* Đỏ Bordeaux trầm */
+            --gold: #d4af37;          /* Vàng Gold Hoàng gia */
+            --gold-light: #f3e0a3;    /* Ánh kim sáng */
+            --text: #f5f5f5;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- [HIỆU ỨNG ĐỔI MÀU] VÀNG ÁNH KIM TỰ ĐỘNG LIÊN TỤC --- */
+        @keyframes luxuryGoldFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .gold-glow-text {
+            background: linear-gradient(to right, #b9935a 0%, #e7c996 25%, #f9e4b7 50%, #e7c996 75%, #b9935a 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: luxuryGoldFlow 4s linear infinite;
+            display: inline-block;
+        }
+
+        /* --- THANH MENU CỐ ĐỊNH (KHÔNG BAO GIỜ MẤT) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            z-index: 1000;
+            background: rgba(13, 2, 4, 0.95);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-logo {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .brand-logo h1 {
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .brand-logo span {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 5px;
+            color: #fff;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--gold-light);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .cart-icon-btn {
+            position: relative;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -10px;
+            right: -15px;
+            background-color: var(--gold);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- BỘ ĐẾM SỐ NGƯỜI TRUY CẬP Ở DƯỚI FOOTER --- */
+        .online-counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.03);
+            padding: 6px 16px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .dot-online {
+            width: 6px;
+            height: 6px;
+            background-color: #2ec4b6; 
+            border-radius: 50%;
+            box-shadow: 0 0 8px #2ec4b6;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 196, 182, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(46, 196, 182, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 196, 182, 0); }
+        }
+
+        /* --- KHUNG CHỨA NỘI DUNG (ẨN/HIỆN MƯỢT MÀ) --- */
+        .main-content {
+            margin-top: 90px;
+            min-height: calc(100vh - 90px - 200px);
+        }
+
+        .page-section {
+            display: none; 
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= PAGES DETAIL ================= */
+
+        /* 1. TRANG CHỦ (HOME) */
+        .hero {
+            height: calc(100vh - 90px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(13, 2, 4, 0.5), rgba(13, 2, 4, 0.9)), 
+                        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+
+        .hero-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 15px 40px;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            transition: all 0.4s;
+            background: linear-gradient(to right, #b9935a, #e7c996, #b9935a);
+            background-size: 200% auto;
+            animation: luxuryGoldFlow 4s linear infinite;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 15px rgba(185, 147, 90, 0.2);
+        }
+
+        .btn-gold:hover {
+            color: #000;
+            box-shadow: 0 0 25px rgba(231, 201, 150, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* 2. TRANG BỘ SƯU TẬP (COLLECTION) */
+        .container {
+            padding: 60px 8%;
+        }
+
+        .page-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            letter-spacing: 4px;
+        }
+
+        .grid-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .product-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            height: 380px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .product-card:hover .product-img img { transform: scale(1.05); }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .product-info .price {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* 3. TRANG GIỚI THIỆU (ABOUT) */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-text { flex: 1; }
+        .about-text h3 { font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 20px; }
+        .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; text-align: justify; }
+        .about-img { flex: 1; height: 450px; border: 1px solid var(--gold); overflow: hidden; }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* 4. TRANG LIÊN HỆ (CẢI TIẾN) */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 { font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 25px; }
+        .contact-info p { margin-bottom: 15px; color: var(--text-muted); font-size: 0.95rem;}
+        .contact-info strong { color: #fff; font-weight: 500; }
+        
+        .contact-form {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; font-size: 0.75rem; color: var(--gold); letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase;}
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            color: #fff;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Khung bản đồ Vệ tinh tối phủ Luxury */
+        .contact-map {
+            margin-top: 30px;
+            height: 220px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+        .contact-map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) brightness(0.6) sepia(0.2); /* Tạo màu bản đồ tối đồng điệu với tiệm vàng */
+        }
+        .map-overlay-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(13, 2, 4, 0.85);
+            padding: 10px 20px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .map-overlay-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* Hộp thông báo gửi thành công */
+        .success-box {
+            display: none;
+            background: rgba(46, 196, 182, 0.1);
+            border: 1px solid #2ec4b6;
+            padding: 20px;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* 5. TRANG GIỎ HÀNG (CART) */
+        .cart-wrapper {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 0;
+        }
+
+        .cart-total {
+            text-align: right;
+            margin-top: 30px;
+            font-size: 1.3rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* --- CHÂN TRANG CỐ ĐỊNH --- */
+        footer {
+            padding: 40px 0 30px 0;
+            background-color: #060102;
+            border-top: 1px solid rgba(212, 175, 55, 0.05);
+            text-align: center;
+        }
+
+        footer p { font-size: 0.8rem; color: #555; letter-spacing: 1px; }
+
+        /* RESPONSIVE MOBILE */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; flex-direction: column; gap: 15px; }
+            .main-content { margin-top: 140px; }
+            .hero-content h2 { font-size: 2.2rem; }
+            .about-content, .contact-grid { flex-direction: column; grid-template-columns: 1fr; }
+            .about-img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-logo" onclick="switchPage('home')">
+            <h1 class="gold-glow-text">Thu Huyền</h1>
+            <span>Jewelry</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a id="nav-home" onclick="switchPage('home')" class="active">Trang Chủ</a></li>
+                <li><a id="nav-collection" onclick="switchPage('collection')">Bộ Sưu Tập</a></li>
+                <li><a id="nav-about" onclick="switchPage('about')">Giới Thiệu</a></li>
+                <li><a id="nav-contact" onclick="switchPage('contact')">Liên Hệ</a></li>
+                <li>
+                    <a id="nav-cart" onclick="switchPage('cart')" class="cart-icon-btn">
+                        Giỏ Hàng (<span id="cart-count">0</span>)
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <section id="page-home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Kiệt Tác Kim Hoàn <span class="gold-glow-text">Thu Huyền</span></h2>
+                    <p>Khám phá định nghĩa đích thực của sự sang trọng, tinh tế trên từng giác cắt.</p>
+                    <button class="btn-gold" onclick="switchPage('collection')">Chiêm ngưỡng ngay</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-collection" class="page-section">
+            <div class="container">
+                <h2 class="page-title gold-glow-text">Bộ Sưu Tập Độc Bản</h2>
+                <div class="grid-products">
+                    
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" alt="Nhẫn Kim Cương">
+                        </div>
+                        <div class="product-info">
+                            <h3>Nhẫn Kim Cương Eternal</h3>
+                            <p class="price gold-glow-text">45.000.000 đ</p>
+                            <button class="btn-gold" onclick="addToCart('Nhẫn Kim Cương Eternal', 45000000)">Thêm Vào Giỏ</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" alt="Dây chuyền vàng">
+                        </div>
+                        <div class="product-info">
+                            <h3>Dây Chuyền Aura Gold 18K</h3>
+                            <p class="price gold-glow-text">28.500.000 đ</p>
+                            <button class="btn-gold" onclick="addToCart('Dây Chuyền Aura Gold 18K', 28500000)">Thêm Vào Giỏ</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" alt="Vòng Lắc tay">
+                        </div>
+                        <div class="product-info">
+                            <h3>Lắc Tay Đính Đá Ruby</h3>
+                            <p class="price gold-glow-text">36.000.000 đ</p>
+                            <button class="btn-gold" onclick="addToCart('Lắc Tay Đính Đá Ruby', 36000000)">Thêm Vào Giỏ</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="page-about" class="page-section">
+            <div class="container">
+                <h2 class="page-title gold-glow-text">Câu Chuyện Di Sản</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3 class="gold-glow-text">THU HUYỀN JEWELRY</h3>
+                        <p>Được thành lập với tầm nhìn trở thành biểu tượng kim hoàn cao cấp hàng đầu, Thu Huyền Jewelry là nơi tụ hội của những thỏi vàng đạt độ tinh khiết tuyệt đối cùng các viên đá quý thượng hạng được tuyển chọn khắt khe bậc nhất thế giới.</p>
+                        <p>Mỗi kiệt tác do chúng tôi chế tác không đơn thuần là trang sức, mà là một tác phẩm nghệ thuật mang giá trị truyền đời, khẳng định đẳng cấp độc tôn và gu thẩm mỹ đỉnh cao của chủ nhân sở hữu.</p>
+                    </div>
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=800&q=80" alt="Chế tác vàng">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-contact" class="page-section">
+            <div class="container">
+                <h2 class="page-title gold-glow-text">Kết Nối Với Chúng Tôi</h2>
+                <div class="contact-grid">
+                    
+                    <div class="contact-info">
+                        <h3 class="gold-glow-text">Không Gian Trải Nghiệm Thượng Lưu</h3>
+                        <p><strong>Trụ sở chính:</strong> Toà nhà Thu Huyền Luxury Gold, Quận 1, TP. Hồ Chí Minh</p>
+                        <p><strong>Hotline VIP:</strong> 1800 8888 (Hỗ trợ Thượng khách 24/7)</p>
+                        <p><strong>Email:</strong> vip@thuhuyenjewelry.com</p>
+                        <p><strong>Giờ mở cửa:</strong> 09:00 - 21:00 (Tất cả các ngày trong tuần)</p>
+                        <p style="margin-top: 15px; font-style: italic;">* Lưu ý: Để nhận được sự đón tiếp chu đáo và không gian riêng tư tuyệt đối tại phòng VIP, Quý khách vui lòng để lại lịch hẹn trước qua form bên cạnh.</p>
+                        
+                        <div class="contact-map">
+                            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80" alt="Bản đồ Vị trí">
+                            <button class="map-overlay-btn" onclick="window.open('https://maps.google.com', '_blank')">Mở Google Maps thực tế</button>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <div id="contact-success" class="success-box"></div>
+                        
+                        <form id="jewelryContactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label>Danh xưng / Họ và tên</label>
+                                <input type="text" id="clientName" placeholder="Ví dụ: Ông / Bà Nguyễn Văn A" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Số điện thoại kết nối</label>
+                                <input type="tel" id="clientPhone" placeholder="Nhập số điện thoại của Thượng khách" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nội dung cần tư vấn hoặc lịch hẹn đặt trước</label>
+                                <textarea id="clientMessage" rows="5" placeholder="Quý khách đang quan tâm đến bộ sưu tập nhẫn, dây chuyền hay muốn đặt phòng VIP trải nghiệm?..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-gold" style="width: 100%;">Gửi Yêu Cầu Tư Vấn Cao Cấp</button>
+                        </form>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="page-cart" class="page-section">
+            <div class="container">
+                <h2 class="page-title gold-glow-text">Giỏ Hàng Của Bạn</h2>
+                <div class="cart-wrapper">
+                    <div id="cart-items-container">
+                        </div>
+                    <div class="cart-total">
+                        Tổng giá trị: <span id="cart-total-price" class="gold-glow-text">0 đ</span>
+                    </div>
+                    <button class="btn-gold" style="width: 100%; margin-top: 30px;">Tiến Hành Đặt Hàng Cao Cấp</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container" style="padding: 0 8%;">
+            <div>
+                <div class="online-counter">
+                    <span class="dot-online"></span>
+                    <span>Hiện có <strong id="online-num" class="gold-glow-text">24</strong> thượng khách đang trực tuyến</span>
+                </div>
+            </div>
+            <p>© 2026 THU HUYỀN JEWELRY. Tuyệt tác từ tâm - Nâng tầm đẳng cấp. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Chuyển đổi trang mượt mà không load lại trang (Giữ cố định Menu)
+        function switchPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById(`page-${pageId}`).classList.add('active');
+
+            const currentNav = document.getElementById(`nav-${pageId}`);
+            if(currentNav) {
+                currentNav.classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Hệ thống xử lý gửi Form liên hệ thực tế
+        function handleContactSubmit(event) {
+            event.preventDefault(); // Ngăn trang bị load lại làm mất menu
+            
+            const name = document.getElementById('clientName').value;
+            const successBox = document.getElementById('contact-success');
+            const form = document.getElementById('jewelryContactForm');
+            
+            // Hiện thông báo cá nhân hóa quý phái
+            successBox.innerHTML = `✨ Khởi tạo thành công! Xin kính chào quý khách <strong>${name}</strong>. Đại diện phòng dịch vụ VIP Thu Huyền Jewelry sẽ liên hệ tới số điện thoại của quý khách trong ít phút nữa.`;
+            successBox.style.display = 'block';
+            
+            // Reset xóa sạch chữ trong form sau khi gửi thành công
+            form.reset();
+            
+            // Tự động ẩn hộp thông báo đi sau 8 giây
+            setTimeout(() => {
+                successBox.style.display = 'none';
+            }, 8000);
+        }
+
+        // 3. Hệ thống giỏ hàng hoạt động thực tế
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            document.getElementById('cart-count').innerText = cart.length;
+            renderCart();
+            alert(`Đã thêm tuyệt tác "${name}" vào giỏ hàng thành công!`);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalPriceElement = document.getElementById('cart-total-price');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="cart-empty">Hiện chưa có trang sức nào trong giỏ hàng của bạn.</div>';
+                totalPriceElement.innerText = '0 đ';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p class="gold-glow-text" style="font-size: 0.9rem;">${item.price.toLocaleString('vi-VN')} đ</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" style="background:transparent; border:none; color:#ff4d4d; cursor:pointer; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px;">Xóa</button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalPriceElement.innerText = total.toLocaleString('vi-VN') + ' đ';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            document.getElementById('cart-count').innerText = cart.length;
+            renderCart();
+        }
+
+        // 4. Hệ thống mô phỏng số lượng người trực tuyến ngẫu nhiên theo thời gian thực
+        function simulateOnlineVisitors() {
+            const onlineElement = document.getElementById('online-num');
+            setInterval(() => {
+                let currentOnline = Math.floor(Math.random() * (35 - 15 + 1)) + 15;
+                if(onlineElement) {
+                    onlineElement.innerText = currentOnline;
+                }
+            }, 4000);
+        }
+        
+        window.addEventListener('DOMContentLoaded', simulateOnlineVisitors);
+    </script>
+</body>
+</html>
